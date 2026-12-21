@@ -7,7 +7,7 @@ This userscript (**OpenFront Game Notifier**) is a **notify-first** lobby discov
 
 It also enhances OpenFront's native join-lobby modal by highlighting the current player and their team.
 
-**Requirements:** OpenFront.io v0.30+
+**Requirements:** OpenFront.io v0.31+
 
 The userscript is built from modular TypeScript source in `src/` and compiled to `dist/bundle.user.js` for distribution.
 
@@ -275,7 +275,7 @@ Every pull request merged into `main` ships as its own GitHub release. Run these
    - Title `vX.Y.Z — <what changed, in a few words>`.
    - Sections `## Features`, `## Breaking changes`, `## Fixes` (only those that apply), written for players, not developers.
    - `## Verification`: test count, `tsc` result, and where it was checked live (or "Not checked on openfront.io itself").
-   - Footer: `**Requires OpenFront.io v0.30+.** Full diff: <pull request URL>`.
+   - Footer: `**Requires OpenFront.io v0.31+.** Full diff: <pull request URL>`.
 5. **Get approval.** The release is public under the user's name: show the exact title and body, and wait for a yes.
 6. **Publish.** `gh release create vX.Y.Z --target "$(git rev-parse HEAD)" --title "<title>" --notes-file <notes file>`. The API rejects a short SHA.
 

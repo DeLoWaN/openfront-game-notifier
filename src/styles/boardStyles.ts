@@ -9,10 +9,9 @@ export function getBoardStyles(): string {
     /* ===================== Lobby Board ===================== */
     /* The board is a child of OpenFront's page grid. It spans every column, and
        it breaks out of the page column to the width of the viewport minus a gutter.
-       The view measures both variables in px. */
+       The view measures both variables in px, and sets the row of the board. */
     .of-board {
       grid-column: 1 / -1;
-      grid-row: 2;
       box-sizing: border-box;
       width: var(--of-board-width);
       margin-left: var(--of-board-left);

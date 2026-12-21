@@ -46,10 +46,10 @@ function mountHomepage(): void {
     <div id="page-column" style="overflow-x: clip">
       <div id="page-play">
         <game-mode-selector>
-          <div id="lobby-grid" class="flex flex-col gap-4 w-full sm:grid sm:grid-cols-[2fr_1fr] sm:grid-rows-[auto_min(24rem,40vh)_auto_auto]">
-            <div id="solo-row" class="grid grid-cols-3 gap-4 h-14 sm:col-span-2 sm:row-start-4"><button>Solo</button></div>
-            <div id="ffa-cell" class="min-w-0 sm:col-start-1 sm:row-start-2"><button id="ffa-card" class="group @container relative block">ffa</button></div>
-            <section id="side-section" class="flex flex-col gap-4 min-w-0 sm:grid sm:row-start-2 sm:col-start-2">
+          <div id="lobby-grid" class="flex flex-col gap-4 w-full sm:grid sm:grid-cols-[2fr_1fr] sm:grid-rows-[min(24rem,40vh)_auto_auto]">
+            <div id="solo-row" class="grid grid-cols-3 gap-4 h-14 sm:col-span-2 sm:row-start-2"><button>Solo</button></div>
+            <div id="ffa-cell" class="min-w-0 sm:col-start-1 sm:row-start-1"><button id="ffa-card" class="group @container relative block">ffa</button></div>
+            <section id="side-section" class="flex flex-col gap-4 min-w-0 sm:grid sm:row-start-1 sm:col-start-2">
               <div class="min-w-0 sm:row-start-3"><button id="team-card" class="group @container relative block">team</button></div>
               <div class="min-w-0 sm:row-start-2"><button id="special-card" class="group @container relative block">special</button></div>
               <h2 class="min-w-0 sm:row-start-1"><button id="see-all" class="group/upcoming flex w-full">See all</button></h2>
@@ -391,6 +391,14 @@ describe('Lobby Board', () => {
 
       const grid = document.getElementById('lobby-grid')!;
       expect(grid.firstElementChild).toBe(board());
+    });
+
+    it('puts the board in the row of the lobby cells, above the Solo row', () => {
+      ui = new LobbyDiscoveryUI();
+      ui.receiveLobbyUpdate([ffa('ffa-0')] as any, NOW);
+
+      expect(board()!.style.gridRow).toBe('1');
+      expect(document.getElementById('solo-row')!.className).toContain('sm:row-start-2');
     });
 
     it('lifts the clipping of the page column while the board shows and restores it on cleanup', () => {

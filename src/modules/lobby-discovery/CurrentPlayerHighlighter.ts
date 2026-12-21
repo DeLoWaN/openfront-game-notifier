@@ -97,14 +97,11 @@ export class CurrentPlayerHighlighter {
     });
   }
 
+  // OpenFront gives this border to the row of the current player only; the other rows have a transparent border.
   private getNativeTeamRows(view: ParentNode): HTMLElement[] {
-    return Array.from(view.querySelectorAll<HTMLElement>('div')).filter((element) => {
-      const classList = element.classList;
-      return (
-        classList.contains('bg-sky-600/20') &&
-        classList.contains('border-sky-500/40')
-      );
-    });
+    return Array.from(view.querySelectorAll<HTMLElement>('div')).filter((element) =>
+      element.classList.contains('border-sky-500/40')
+    );
   }
 
   private getNativeTeamCards(view: ParentNode): HTMLElement[] {

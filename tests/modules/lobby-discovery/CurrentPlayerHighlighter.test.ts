@@ -75,6 +75,36 @@ describe('CurrentPlayerHighlighter', () => {
     expect(cards[1]?.classList.contains('of-current-player-team-boost')).toBe(false);
   });
 
+  it('boosts the native current-player row and team card of OpenFront v0.38', () => {
+    document.body.innerHTML = `
+      <join-lobby-modal>
+        <lobby-player-view></lobby-player-view>
+      </join-lobby-modal>
+    `;
+
+    const view = document.querySelector('lobby-player-view') as any;
+    view.currentClientID = 'me';
+    view.innerHTML = `
+      <div id="my-card" class="bg-gray-800 border rounded-xl flex flex-col border-sky-500/60">
+        <div id="my-row" class="px-2 py-1 rounded-sm text-xs border bg-malibu-blue/20 border-sky-500/40">Damien</div>
+        <div id="mate-row" class="px-2 py-1 rounded-sm text-xs border bg-gray-700/70 border-transparent">Mate</div>
+      </div>
+      <div id="other-card" class="bg-gray-800 border rounded-xl flex flex-col border-gray-700">
+        <div id="other-row" class="px-2 py-1 rounded-sm text-xs border bg-gray-700/70 border-transparent">Other</div>
+      </div>
+    `;
+
+    highlighter.start();
+
+    const boosted = (id: string) =>
+      document.getElementById(id)!.classList.contains('of-current-player-boost');
+    expect(boosted('my-row')).toBe(true);
+    expect(boosted('mate-row')).toBe(false);
+    expect(boosted('other-row')).toBe(false);
+    expect(document.getElementById('my-card')!.classList.contains('of-current-player-team-boost')).toBe(true);
+    expect(document.getElementById('other-card')!.classList.contains('of-current-player-team-boost')).toBe(false);
+  });
+
   it('does not scroll or replace the modal DOM to highlight the player', () => {
     const scrollIntoView = HTMLElement.prototype.scrollIntoView;
     let scrollCalls = 0;

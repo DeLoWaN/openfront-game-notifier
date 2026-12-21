@@ -2,6 +2,15 @@
 
 A TypeScript userscript for OpenFront `v0.31+` that watches public lobbies and notifies you when one matches your filters — via in-page highlight, sound, and optional desktop notification. It shows every advertised lobby on a **Lobby Board** in place of the lobby area of the home page, and enhances OpenFront's native join modal. Never auto-joins.
 
+## Compatibility
+
+| OpenFront version | Status |
+| ----------------- | ------ |
+| `v0.38.3` | Tested on 2026-12-21 |
+| `v0.31` and later | Supported |
+
+The userscript reads OpenFront's page layout. A new OpenFront release can move that layout, so a version later than the last tested one can need an update of the userscript.
+
 ## For Players
 
 <img alt="Lobby Board with the filter sidebar open and the pointer on a matching card" src="docs/images/lobby-board-v3.0.png" />

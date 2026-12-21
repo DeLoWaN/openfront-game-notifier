@@ -2,8 +2,9 @@
  * Finds the parts of the lobby area on OpenFront's home page.
  *
  * The lobby area is one grid inside `game-mode-selector`. It holds the Solo
- * row, the FFA cell and a section. The section holds the Team card, the
- * Special card and the "See all" heading.
+ * row, the row of the Create, Ranked and Join buttons, the FFA cell and a
+ * section. The section holds the Team card, the Special card and the
+ * "See all" heading.
  */
 
 const GRID_CLASS_MARKER = 'sm:grid-cols-[2fr_1fr]';
@@ -26,8 +27,22 @@ export function findHomeGrid(
   return grid ?? null;
 }
 
+/** The FFA cell is the only `div` of the grid that OpenFront pins to the first column. */
 export function isFfaCell(element: HTMLElement): boolean {
-  return element.className.includes('sm:col-start-1') && element.className.includes('sm:row-start-2');
+  return element.tagName === 'DIV' && element.className.split(/\s+/).includes('sm:col-start-1');
+}
+
+/**
+ * The grid row of the lobby cells, read from the `sm:row-start-N` class of the
+ * FFA cell or the section. Returns 1 when neither cell names a row.
+ */
+export function getLobbyRow(grid: HTMLElement): number {
+  for (const child of Array.from(grid.children) as HTMLElement[]) {
+    if (!isLobbyCell(child)) continue;
+    const match = /(?:^|\s)sm:row-start-(\d+)(?:\s|$)/.exec(child.className);
+    if (match) return Number(match[1]);
+  }
+  return 1;
 }
 
 export function isCardSection(element: HTMLElement): boolean {

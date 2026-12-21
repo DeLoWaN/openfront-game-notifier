@@ -32,7 +32,7 @@ import {
   type CardPlacement,
 } from './LobbyBoardMotion';
 import { LobbyBoardSidebar } from './LobbyBoardSidebar';
-import { findHomeGrid, isLobbyCell } from '@/utils/HomePageUtils';
+import { findHomeGrid, getLobbyRow, isLobbyCell } from '@/utils/HomePageUtils';
 
 export interface LobbyBoardAssets {
   manifest: Record<string, string> | null;
@@ -284,6 +284,8 @@ export class LobbyBoardView {
     const pageGrid = this.pageGrid;
     if (!pageGrid) return;
 
+    // The board takes the row of the lobby cells, so the Solo and Create rows stay below it.
+    if (this.root) this.root.style.gridRow = String(getLobbyRow(pageGrid));
     for (const child of Array.from(pageGrid.children) as HTMLElement[]) {
       if (child !== this.root && isLobbyCell(child)) this.setStyle(child, 'display', 'none');
     }

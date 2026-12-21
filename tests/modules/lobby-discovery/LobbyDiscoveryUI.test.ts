@@ -42,10 +42,10 @@ function homepageGridHtml(queues: Array<'ffa' | 'team' | 'special'>): string {
   const card = (queue: string, rowClass: string) =>
     `<div class="min-w-0 sm:min-h-0 ${rowClass}"><button id="${queue}-card" class="group @container relative block">${queue}</button></div>`;
   return `
-    <div class="flex flex-col gap-4 w-full sm:grid sm:grid-cols-[2fr_1fr] sm:grid-rows-[auto_min(24rem,40vh)_auto_auto]">
-      <div class="grid grid-cols-3 gap-4 h-14 sm:col-span-2 sm:row-start-4"><button>Solo</button></div>
-      ${queues.includes('ffa') ? '<div class="min-w-0 sm:col-start-1 sm:row-start-2"><button id="ffa-card" class="group @container relative block">ffa</button></div>' : ''}
-      <section class="flex flex-col gap-4 min-w-0 sm:grid sm:grid-rows-[auto_1fr_1fr] sm:row-start-2 sm:col-start-2">
+    <div class="flex flex-col gap-4 w-full sm:grid sm:grid-cols-[2fr_1fr] sm:grid-rows-[min(24rem,40vh)_auto_auto]">
+      <div class="grid grid-cols-3 gap-4 h-14 sm:col-span-2 sm:row-start-2"><button>Solo</button></div>
+      ${queues.includes('ffa') ? '<div class="min-w-0 sm:col-start-1 sm:row-start-1"><button id="ffa-card" class="group @container relative block">ffa</button></div>' : ''}
+      <section class="flex flex-col gap-4 min-w-0 sm:grid sm:grid-rows-[auto_1fr_1fr] sm:row-start-1 sm:col-start-2">
         ${queues.includes('team') ? card('team', 'sm:row-start-3') : ''}
         ${queues.includes('special') ? card('special', 'sm:row-start-2') : ''}
         <h2 class="min-w-0 sm:row-start-1"><button id="see-all" class="group/upcoming flex w-full">Upcoming See all 9</button></h2>
